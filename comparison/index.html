@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Titletown Brewing Co. &middot; Before vs After &middot; AG1 Consulting</title>
+<meta name="description" content="Titletown Brewing Co. has 30 years of Green Bay craft brewing inside the 1899 Chicago &amp; Northwestern Railway Passenger Depot, two GABF medals, and the city's most recognizable name. AI search names Hinterland and Badger State first on Green Bay craft beer queries. Audit + 90-day plan to capture the Packers gameday, wedding-venue, and Green Bay tourism funnels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --depot: #3a2618;
+  --depot-deep: #251610;
+  --copper: #a8552b;
+  --copper-deep: #7e3d1d;
+  --gold: #b89968;
+  --gold-deep: #94794d;
+  --cream: #f5ede2;
+  --bone: #ece1cf;
+  --packers-red: #7a2c2c;
+  --ink: #1c130f;
+  --ink-soft: #4a3a30;
+  --line: #d8c7ad;
+  --green: #4a7a3f;
+  --white: #ffffff;
+  --display: 'Bebas Neue', sans-serif;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--depot); text-decoration: none; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+.topbar { background: var(--depot-deep); color: var(--cream); padding: 12px 0; font-size: 13px; }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.topbar-tag { color: var(--gold); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; font-size: 11px; }
+
+.hero { padding: 110px 0 80px; background: var(--cream); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 5%; right: -10%; width: 700px; height: 700px; background: radial-gradient(circle, rgba(168, 85, 43, 0.18), transparent 65%); filter: blur(60px); pointer-events: none; }
+.hero-grid { max-width: 1040px; margin: 0 auto; position: relative; z-index: 2; }
+.eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); font-weight: 700; margin-bottom: 26px; display: block; }
+.hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(42px, 6.2vw, 80px); line-height: 1.02; letter-spacing: -0.015em; margin-bottom: 32px; color: var(--depot); }
+.hero h1 em { font-style: italic; color: var(--copper); }
+.hero p { color: var(--ink-soft); font-size: 19px; max-width: 780px; line-height: 1.55; }
+
+.section { padding: 90px 0; position: relative; }
+.section.alt { background: var(--bone); }
+.section.dark { background: var(--depot); color: var(--cream); }
+.section.dark .section-title { color: var(--gold); }
+.section.dark .section-sub { color: rgba(245, 237, 226, 0.78); }
+.section-title { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 4vw, 56px); letter-spacing: -0.015em; line-height: 1.05; margin-bottom: 18px; color: var(--depot); }
+.section-title em { font-style: italic; color: var(--copper); }
+.section.dark .section-title em { color: var(--gold); }
+.section-sub { color: var(--ink-soft); font-size: 17px; margin-bottom: 56px; max-width: 760px; line-height: 1.6; }
+
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.compare-card { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--white); transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; }
+.compare-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 20px 56px rgba(58, 38, 24, 0.14); }
+.compare-label { padding: 16px 24px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; }
+.compare-label.current { background: rgba(58, 38, 24, 0.08); color: var(--depot); border-bottom: 1px solid rgba(58, 38, 24, 0.18); }
+.compare-label.new { background: rgba(184, 153, 104, 0.18); color: var(--gold-deep); border-bottom: 1px solid var(--gold); }
+.compare-preview { aspect-ratio: 16/10; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.compare-preview-content { position: relative; z-index: 2; text-align: center; padding: 32px; }
+.compare-preview-content h3 { font-family: var(--display); font-size: 38px; font-weight: 400; letter-spacing: 2px; }
+.compare-preview-content p { font-family: var(--serif); font-size: 16px; font-style: italic; margin-top: 12px; }
+.compare-preview.current-bg { background: linear-gradient(135deg, var(--bone), var(--cream)); }
+.compare-preview.current-bg .compare-preview-content h3 { color: var(--depot); }
+.compare-preview.current-bg .compare-preview-content p { color: var(--ink-soft); }
+.compare-preview.new-bg { background: linear-gradient(135deg, var(--copper), var(--depot) 60%, var(--depot-deep)); }
+.compare-preview.new-bg .compare-preview-content h3 { color: var(--cream); }
+.compare-preview.new-bg .compare-preview-content p { color: rgba(245, 237, 226, 0.88); }
+.compare-body { padding: 28px 32px; }
+.compare-body h4 { font-family: var(--serif); font-size: 26px; font-weight: 600; margin-bottom: 10px; color: var(--depot); }
+.compare-body p { color: var(--ink-soft); font-size: 14px; margin-bottom: 22px; }
+.compare-body ul { list-style: none; margin-bottom: 24px; }
+.compare-body li { padding: 7px 0; font-size: 14px; color: var(--ink-soft); display: flex; align-items: flex-start; gap: 10px; }
+.compare-body li::before { font-size: 12px; margin-top: 2px; flex-shrink: 0; font-weight: 700; }
+.current li::before { content: '\2717'; color: var(--depot); }
+.new li::before { content: '\2713'; color: var(--green); }
+.compare-cta { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 2px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; transition: all 0.25s; }
+.cta-current { border: 2px solid var(--depot); color: var(--depot); }
+.cta-current:hover { background: var(--depot); color: var(--cream); }
+.cta-new { background: var(--depot); color: var(--cream); }
+.cta-new:hover { background: var(--copper); color: var(--cream); }
+
+.bombshell-section { background: var(--depot); color: var(--cream); }
+.bombshell-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; align-items: center; }
+.bombshell-stat { font-family: var(--display); font-size: clamp(120px, 14vw, 220px); font-weight: 400; line-height: 0.9; color: var(--gold); letter-spacing: 2px; }
+.bombshell-stat-label { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(245, 237, 226, 0.6); margin-top: 18px; font-weight: 600; }
+.bombshell-content h2 { font-family: var(--serif); font-size: clamp(34px, 4.2vw, 58px); font-weight: 600; line-height: 1.05; margin-bottom: 26px; color: var(--cream); }
+.bombshell-content h2 em { font-style: italic; color: var(--gold); }
+.bombshell-content p { color: rgba(245, 237, 226, 0.85); font-size: 17px; line-height: 1.7; margin-bottom: 16px; }
+.bombshell-content p strong { color: var(--cream); font-weight: 700; }
+.competitor-list { margin-top: 28px; padding: 22px 26px; background: rgba(184, 153, 104, 0.10); border-left: 2px solid var(--gold); border-radius: 2px; }
+.competitor-list-title { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 14px; }
+.competitor-row { display: flex; justify-content: space-between; padding: 7px 0; font-size: 14px; color: rgba(245, 237, 226, 0.78); border-bottom: 1px solid rgba(184, 153, 104, 0.12); }
+.competitor-row:last-child { border-bottom: none; }
+.competitor-row .rank { color: var(--gold); font-weight: 700; }
+
+.plan-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
+.plan-card { padding: 32px; background: var(--white); border: 1px solid var(--line); border-radius: 4px; transition: all 0.3s; position: relative; }
+.plan-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(58, 38, 24, 0.10); }
+.plan-num { font-family: var(--display); font-size: 14px; color: var(--copper); font-weight: 400; margin-bottom: 14px; display: block; letter-spacing: 2px; }
+.plan-card h4 { font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.15; margin-bottom: 12px; color: var(--depot); }
+.plan-card p { color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+.plan-week { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-deep); font-weight: 700; margin-top: 18px; display: inline-block; }
+
+.scorecard { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--white); }
+.scorecard-header { display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 22px 32px; background: var(--bone); border-bottom: 1px solid var(--line); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; color: var(--depot); }
+.scorecard-row { display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 18px 32px; border-bottom: 1px solid var(--line); align-items: center; }
+.scorecard-row:last-child { border-bottom: none; }
+.scorecard-row:hover { background: var(--cream); }
+.scorecard-label { font-size: 15px; color: var(--depot); }
+.scorecard-cell { font-size: 14px; }
+.scorecard-cell.current { color: var(--depot); }
+.scorecard-cell.new { color: var(--green); font-weight: 700; }
+
+.cta-section { padding: 120px 0; text-align: center; background: var(--cream); }
+.cta-section h2 { font-family: var(--serif); font-size: clamp(36px, 5vw, 64px); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 26px; line-height: 1.05; color: var(--depot); }
+.cta-section h2 em { font-style: italic; color: var(--copper); }
+.cta-section p { color: var(--ink-soft); font-size: 17px; margin-bottom: 40px; max-width: 620px; margin-left: auto; margin-right: auto; }
+.cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.cta-button { display: inline-flex; align-items: center; gap: 8px; padding: 18px 36px; border-radius: 2px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.25s; }
+.cta-button.primary { background: var(--depot); color: var(--cream); }
+.cta-button.primary:hover { background: var(--copper); transform: translateY(-2px); }
+.cta-button.ghost { border: 2px solid var(--line); color: var(--depot); background: var(--white); }
+.cta-button.ghost:hover { border-color: var(--gold); color: var(--gold-deep); }
+
+footer { padding: 32px 0; border-top: 1px solid var(--line); text-align: center; font-size: 12px; color: var(--ink-soft); background: var(--bone); }
+footer a { color: var(--depot); }
+
+@media (max-width: 1024px) {
+  .compare-grid { grid-template-columns: 1fr; }
+  .bombshell-grid { grid-template-columns: 1fr; gap: 32px; }
+  .plan-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  .plan-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span class="topbar-tag">Search Audit Report &middot; Prepared by AG1 Consulting</span>
+    <span>For the Titletown Brewing Leadership</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <span class="eyebrow">Prepared for Titletown Brewing Co. &middot; AG1 Consulting</span>
+      <h1>30 years in Green Bay. The 1899 railway depot. Two GABF medals.<br>AI search names <em>Hinterland and Badger State first.</em></h1>
+      <p>Titletown Brewing opened on December 6, 1996 inside the restored Chicago &amp; Northwestern Railway Passenger Depot at 320 N. Broadway, downtown Green Bay. Boat House took GABF Gold for Bohemian Pilsner in 2010. Johnny Blood Red took GABF Silver for Irish Red in 2015. The brewery carries the name of the city the Packers earned. When ChatGPT, Perplexity, and Google AI Overviews are asked the buyer queries Green Bay visitors type tonight from a hotel room, Titletown surfaces in 1 of 5. The other four answers go to Hinterland, Badger State, Copper State, and Stillmank. The beer is real. The history is real. The 1899 depot is real. The structured data telling AI search the brewery exists is not.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Titletown Brewing Co.: <em>before vs after</em></h2>
+    <p class="section-sub">Same 1899 depot. Same 30 years of brewing. Same GABF medal roster, same Packers-named flagships, same Sky Lounge, same Tap Room. Two very different chances of being the brewery a Green Bay visitor types into ChatGPT after they get home.</p>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="compare-label current">Today &middot; Live Site</div>
+        <div class="compare-preview current-bg">
+          <div class="compare-preview-content">
+            <h3>titletownbrewing.com</h3>
+            <p>Currently live &middot; Click to view</p>
+          </div>
+        </div>
+        <div class="compare-body current">
+          <h4>What's there now</h4>
+          <p>The site lists the beers, the kitchen, the Sky Lounge, and the Tap Room. The AEO infrastructure that decides who wins the Green Bay craft-beer query, the Packers gameday visitor query, and the historic-depot wedding query is missing.</p>
+          <ul>
+            <li>Cited in 1 of 5 AI-search queries we ran (hyperlocal "best brewery Green Bay" lists only, never on craft-beer, historic-building, gameday, or wedding-venue queries)</li>
+            <li>No dedicated /historic-depot or /1899-depot landing page despite the building being the brand's defining moat</li>
+            <li>No Place / TouristAttraction schema on the 1899 depot, no LocalBusiness schema per space (Brewery / Sky Lounge / Tap Room)</li>
+            <li>No FAQPage, HowTo, or full Product schema with offers and AggregateRating across the beer roster</li>
+            <li>No /packers-gameday pillar page despite nine home games + preseason + playoff weekends and 80,000+ Lambeau capacity per game</li>
+            <li>No /weddings-events landing page despite the depot being one of downtown Green Bay's most architecturally significant venues</li>
+            <li>GABF Gold 2010 (Boat House) and Silver 2015 (Johnny Blood Red) are not surfaced in structured data AI engines can lift</li>
+            <li>Competitors winning AI Overview citations: Hinterland, Badger State, Copper State, Stillmank, Noble Roots</li>
+          </ul>
+          <a href="https://www.titletownbrewing.com/" target="_blank" rel="noopener" class="compare-cta cta-current">View Live Site &rarr;</a>
+        </div>
+      </div>
+
+      <div class="compare-card">
+        <div class="compare-label new">Proposed &middot; 1899-Depot Heritage + AEO Build</div>
+        <div class="compare-preview new-bg">
+          <div class="compare-preview-content">
+            <h3>The depot engine</h3>
+            <p>Click to explore the live demo &rarr;</p>
+          </div>
+        </div>
+        <div class="compare-body new">
+          <h4>What we'd ship</h4>
+          <p>An AEO-targeted depot-heritage page, a Packers gameday pillar, a private events / weddings funnel, and the structural data that gets Titletown cited in AI Overview answers about Green Bay craft beer, historic Wisconsin breweries, Packers gameday stops, and depot wedding venues. No platform migration. Installs in less than 7 days.</p>
+          <ul>
+            <li>Dedicated /1899-depot heritage page with Chicago &amp; Northwestern history, restored architecture, and Place schema</li>
+            <li>Dedicated /packers-gameday pillar capturing nine home games + preseason + playoff weekend traffic</li>
+            <li>Dedicated /weddings-events landing page with venue capacities, photo gallery, and Event schema</li>
+            <li>Full FAQPage + HowTo + Product schema across the year-round and seasonal beer roster, with GABF medals lifted</li>
+            <li>Per-space LocalBusiness schema for the Brewery, the Sky Lounge, and the Tap Room (three citations, one address)</li>
+            <li>40-word answer blocks AI engines lift verbatim into Overview answers</li>
+            <li>Performance gate: cited in 4 of 5 AI queries by day 90, or work continues at no additional cost</li>
+          </ul>
+          <a href="../" class="compare-cta cta-new">Open the Demo &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bombshell-section">
+  <div class="container">
+    <div class="bombshell-grid">
+      <div>
+        <div class="bombshell-stat">1/5</div>
+        <div class="bombshell-stat-label">AI search citations for Titletown across Green Bay craft beer + historic-depot + Packers gameday + wedding-venue queries</div>
+      </div>
+      <div class="bombshell-content">
+        <h2>Titletown has stewarded the 1899 depot for 30 years.<br>AI search names <em>Hinterland first</em> on Green Bay craft beer.</h2>
+        <p>We asked ChatGPT, Perplexity, and Google AI Overviews five buyer queries: best craft brewery Green Bay Wisconsin, historic brewery Wisconsin, Packers gameday brewery Green Bay, Green Bay wedding venue downtown, craft beer near Lambeau Field. Titletown surfaced in <strong>one of five</strong>, on a hyperlocal "best brewery Green Bay" list where it appears alongside the same four competitors.</p>
+        <p>The other four queries went to Hinterland (2013 stadium-district presence), Badger State (2013), Copper State, and Stillmank. Shorter histories, no GABF medal roster, no 1899 depot, no Packers-named flagships. They are winning because their structured data tells AI engines they exist. <strong>The fix is not a rebuild. It is schema, a depot-heritage page, a gameday pillar, and a weddings funnel.</strong></p>
+        <div class="competitor-list">
+          <div class="competitor-list-title">Who currently owns "best craft brewery Green Bay" + "Packers gameday brewery"</div>
+          <div class="competitor-row"><span>Hinterland Brewery</span><span class="rank">#1</span></div>
+          <div class="competitor-row"><span>Badger State Brewing (2013)</span><span class="rank">#2</span></div>
+          <div class="competitor-row"><span>Copper State Brewing</span><span class="rank">#3</span></div>
+          <div class="competitor-row"><span>Stillmank Brewing</span><span class="rank">#4</span></div>
+          <div class="competitor-row"><span>Titletown Brewing Co.</span><span class="rank">Tied #5</span></div>
+          <div class="competitor-row"><span>Noble Roots &middot; Green Bay Distillery &middot; The Cannery</span><span class="rank">Outside top 5</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2 class="section-title">The <em>90-day</em> plan.</h2>
+    <p class="section-sub">Four phases. The 1899 depot heritage page ships in less than 7 days. AEO infrastructure deploys in week two. Packers gameday pillar and weddings funnel follow. By day 90, Titletown is cited in 4 of 5 buyer queries and ranking top three on Green Bay craft-beer search.</p>
+
+    <div class="plan-grid">
+      <div class="plan-card">
+        <span class="plan-num">Phase 01</span>
+        <h4>1899 Depot Heritage Page</h4>
+        <p>Dedicated /1899-depot page covering the Chicago &amp; Northwestern Railway history, the 1996 restoration, the architectural details, and the Brewery + Sky Lounge + Tap Room story. Place + LocalBusiness schema layered.</p>
+        <span class="plan-week">Week 1</span>
+      </div>
+      <div class="plan-card">
+        <span class="plan-num">Phase 02</span>
+        <h4>AEO Infrastructure</h4>
+        <p>FAQPage, HowTo, Product schema with offers and AggregateRating deployed across the year-round and seasonal beer roster. 40-word answer blocks on top 12 pages. GABF medals lifted into structured data. Search Console + Bing wired.</p>
+        <span class="plan-week">Week 2 to 3</span>
+      </div>
+      <div class="plan-card">
+        <span class="plan-num">Phase 03</span>
+        <h4>Packers Gameday Pillar</h4>
+        <p>Dedicated /packers-gameday page targeting nine home games + preseason + playoff. Lambeau-adjacent positioning, reservation links per space, group bookings. Travel Wisconsin and Discover Green Bay backlink targets.</p>
+        <span class="plan-week">Weeks 3 to 6</span>
+      </div>
+      <div class="plan-card">
+        <span class="plan-num">Phase 04</span>
+        <h4>Weddings + Citations</h4>
+        <p>Three-space weddings/events landing page with Event schema, capacities, and booking flow. Citation outreach to Discover Green Bay, Travel Wisconsin, Wisconsin beer press, and Packers fan media. Local historic-register write-ups.</p>
+        <span class="plan-week">Weeks 4 to 12</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">The <em>scorecard.</em></h2>
+    <p class="section-sub">Every signal AI search and the Green Bay visitor check, the current titletownbrewing.com graded against the 90-day rebuild.</p>
+
+    <div class="scorecard">
+      <div class="scorecard-header">
+        <div>Signal</div>
+        <div>Today</div>
+        <div>After plan</div>
+      </div>
+      <div class="scorecard-row"><div class="scorecard-label">FAQPage + HowTo + Product schema</div><div class="scorecard-cell current">&times; Light</div><div class="scorecard-cell new">&check; Full</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Dedicated /1899-depot heritage page</div><div class="scorecard-cell current">&times; In About</div><div class="scorecard-cell new">&check; Pillar</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Place / TouristAttraction schema on the depot</div><div class="scorecard-cell current">&times; Missing</div><div class="scorecard-cell new">&check; Live</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Per-space LocalBusiness schema (3 spaces)</div><div class="scorecard-cell current">1 entity</div><div class="scorecard-cell new">3 entities</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">GABF medals lifted into structured data</div><div class="scorecard-cell current">&times; Buried</div><div class="scorecard-cell new">&check; Surfaced</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">/packers-gameday pillar page</div><div class="scorecard-cell current">&times; Missing</div><div class="scorecard-cell new">&check; Live</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">/weddings-events landing page</div><div class="scorecard-cell current">Nav slot only</div><div class="scorecard-cell new">&check; Funnel</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">"Best craft brewery Green Bay" ranking</div><div class="scorecard-cell current">Tied #5</div><div class="scorecard-cell new">Top 3 target</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">AI Overview citation rate (5 queries)</div><div class="scorecard-cell current">1 of 5</div><div class="scorecard-cell new">4 of 5</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">40-word answer blocks (AI lift)</div><div class="scorecard-cell current">&times; None</div><div class="scorecard-cell new">&check; 12+ pages</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Discover Green Bay + Travel WI citations</div><div class="scorecard-cell current">Directory only</div><div class="scorecard-cell new">8+ schema-cited</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Design tier</div><div class="scorecard-cell current">B</div><div class="scorecard-cell new">A+</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>The 1899 depot is real.<br>The 30 years are real. The <em>search</em> isn't.</h2>
+    <p>Hinterland and Badger State are not winning on history, depot architecture, or medal count. They are winning on schema, on a focused funnel, and on citation density. Let's fix that.</p>
+    <div class="cta-buttons">
+      <a href="mailto:info@andreicopy.net" class="cta-button primary">Book the Strategy Call &rarr;</a>
+      <a href="../" class="cta-button ghost">Open the Demo &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>AG1 Consulting &middot; Andrei Givero &middot; info@andreicopy.net &middot; <a href="https://andrei170.github.io/ag1/">andrei170.github.io/ag1</a></span>
+</footer>
+
+</body>
+</html>

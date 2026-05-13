@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Titletown Brewing Co. &middot; Green Bay's Original Craft Brewery in the 1899 Railway Depot Since 1996</title>
+<meta name="description" content="Titletown Brewing Co. is Green Bay's original craft brewery, opened in 1996 inside the 1899 Chicago &amp; Northwestern Railway Passenger Depot at 320 N. Broadway. Award-winning beers (Green 19, Johnny Blood Red, Boat House), full-service kitchen, Sky Lounge rooftop, brewery tours, and private event space. Visit downtown Green Bay or join the Tap Room.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --depot: #3a2618;
+  --depot-deep: #251610;
+  --copper: #a8552b;
+  --copper-deep: #7e3d1d;
+  --gold: #b89968;
+  --gold-deep: #94794d;
+  --cream: #f5ede2;
+  --bone: #ece1cf;
+  --slate: #5a6068;
+  --packers-red: #7a2c2c;
+  --green: #4a7a3f;
+  --ink: #1c130f;
+  --ink-soft: #4a3a30;
+  --line: #d8c7ad;
+  --white: #ffffff;
+  --display: 'Bebas Neue', sans-serif;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--cream); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.serif { font-family: var(--serif); }
+
+.topbar { background: var(--depot-deep); color: var(--cream); padding: 10px 0; font-size: 12px; text-align: center; letter-spacing: 0.04em; }
+.topbar strong { color: var(--gold); font-weight: 700; }
+
+header { position: sticky; top: 0; z-index: 50; background: var(--cream); padding: 16px 0; border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { font-family: var(--serif); font-size: 28px; font-weight: 700; color: var(--depot); letter-spacing: -0.01em; line-height: 1; }
+.brand em { font-style: italic; color: var(--copper); }
+.brand-mark { font-family: var(--display); font-size: 11px; color: var(--gold-deep); letter-spacing: 0.22em; margin-top: 4px; }
+.nav-links { display: flex; gap: 22px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
+.nav-links a { color: var(--ink); transition: color 0.2s; }
+.nav-links a:hover { color: var(--copper); }
+.cart-btn { background: var(--depot); color: var(--cream); padding: 11px 22px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--depot); transition: all 0.2s; }
+.cart-btn:hover { background: var(--copper); border-color: var(--copper); }
+@media (max-width: 1000px) { .nav-links { display: none; } }
+
+.hero { padding: 100px 0 110px; background: var(--cream); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -10%; right: -8%; width: 720px; height: 720px; background: radial-gradient(circle, rgba(168, 85, 43, 0.18), transparent 65%); pointer-events: none; }
+.hero::after { content: ''; position: absolute; bottom: -20%; left: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(58, 38, 24, 0.10), transparent 60%); pointer-events: none; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: center; position: relative; z-index: 2; }
+@media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } }
+.eyebrow { font-family: var(--display); font-size: 13px; color: var(--gold-deep); letter-spacing: 0.28em; font-weight: 400; margin-bottom: 28px; display: inline-block; }
+.hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(44px, 5.6vw, 76px); line-height: 1.04; letter-spacing: -0.012em; color: var(--depot); margin-bottom: 26px; }
+.hero h1 em { font-style: italic; color: var(--copper); }
+.hero-sub { font-size: 19px; color: var(--ink-soft); margin-bottom: 36px; max-width: 580px; line-height: 1.6; }
+.hero-features { display: flex; gap: 22px; margin-bottom: 38px; flex-wrap: wrap; }
+.hero-feature { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--depot); letter-spacing: 0.04em; }
+.hero-feature::before { content: '\2713'; color: var(--gold-deep); font-weight: 700; font-size: 16px; }
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.cta-btn { padding: 16px 32px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; transition: all 0.25s; display: inline-flex; align-items: center; gap: 8px; border: 2px solid transparent; }
+.cta-primary { background: var(--depot); color: var(--cream); border-color: var(--depot); }
+.cta-primary:hover { background: var(--copper); border-color: var(--copper); transform: translateY(-2px); }
+.cta-ghost { color: var(--depot); border-color: var(--depot); background: transparent; }
+.cta-ghost:hover { background: var(--depot); color: var(--cream); }
+
+.hero-vis { aspect-ratio: 4/5; background: linear-gradient(160deg, var(--depot) 0%, var(--depot-deep) 70%, var(--ink) 100%); padding: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; box-shadow: 0 30px 70px rgba(58, 38, 24, 0.4); border: 1px solid var(--gold-deep); }
+.hero-vis::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(184, 153, 104, 0.4); pointer-events: none; }
+.hero-vis-eyebrow { font-family: var(--display); font-size: 12px; color: var(--gold); letter-spacing: 0.32em; margin-bottom: 24px; }
+.hero-vis-year { font-family: var(--display); font-size: 120px; font-weight: 400; color: var(--cream); line-height: 1; letter-spacing: 2px; }
+.hero-vis-rule { width: 60px; height: 1px; background: var(--gold); margin: 20px auto 18px; }
+.hero-vis-title { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--gold); }
+.hero-vis-sub { font-size: 11px; letter-spacing: 0.28em; color: rgba(245, 237, 226, 0.7); text-transform: uppercase; margin-top: 30px; }
+
+.trust { background: var(--white); padding: 56px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+@media (max-width: 768px) { .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; } }
+.trust-item .num { font-family: var(--display); font-size: 56px; color: var(--depot); display: block; line-height: 1; letter-spacing: 1px; }
+.trust-item .lbl { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); margin-top: 12px; font-weight: 600; }
+
+section { padding: 100px 0; }
+.section-header { text-align: center; max-width: 760px; margin: 0 auto 64px; }
+.section-eyebrow { font-family: var(--display); font-size: 12px; color: var(--gold-deep); letter-spacing: 0.28em; margin-bottom: 18px; display: inline-block; }
+.section-title { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 4.5vw, 56px); line-height: 1.05; color: var(--depot); letter-spacing: -0.015em; margin-bottom: 18px; }
+.section-title em { font-style: italic; color: var(--copper); }
+.section-sub { font-size: 17px; color: var(--ink-soft); line-height: 1.65; }
+
+.beers { background: var(--cream); }
+.beer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+@media (max-width: 1040px) { .beer-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .beer-grid { grid-template-columns: 1fr; } }
+.beer { background: var(--white); overflow: hidden; border: 1px solid var(--line); transition: all 0.3s; position: relative; }
+.beer:hover { border-color: var(--copper); transform: translateY(-4px); box-shadow: 0 18px 44px rgba(58, 38, 24, 0.15); }
+.beer-vis { aspect-ratio: 4/5; position: relative; background: linear-gradient(160deg, var(--bone), var(--cream)); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.beer-glass { width: 92px; height: 200px; background: linear-gradient(180deg, rgba(168, 85, 43, 0.9) 0%, rgba(126, 61, 29, 0.95) 100%); position: relative; border-radius: 6px 6px 14px 14px; box-shadow: inset 0 -16px 24px rgba(0,0,0,0.18), 0 14px 30px rgba(0,0,0,0.18); }
+.beer-glass::before { content: ''; position: absolute; top: 6px; left: 6px; right: 6px; height: 18px; background: rgba(245, 237, 226, 0.85); border-radius: 60% 60% 40% 40%; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+.beer-glass::after { content: ''; position: absolute; top: 30px; left: 14px; width: 8px; height: 50%; background: rgba(245, 237, 226, 0.25); border-radius: 4px; }
+.beer-glass.pale { background: linear-gradient(180deg, rgba(232, 188, 75, 0.85) 0%, rgba(184, 153, 104, 0.95) 100%); }
+.beer-glass.red { background: linear-gradient(180deg, rgba(122, 44, 44, 0.92) 0%, rgba(80, 25, 25, 0.96) 100%); }
+.beer-glass.honey { background: linear-gradient(180deg, rgba(212, 162, 84, 0.92) 0%, rgba(168, 124, 60, 0.96) 100%); }
+.beer-glass.dark { background: linear-gradient(180deg, rgba(58, 38, 24, 0.95) 0%, rgba(28, 19, 15, 0.98) 100%); }
+.beer-glass.pils { background: linear-gradient(180deg, rgba(238, 208, 122, 0.85) 0%, rgba(204, 168, 90, 0.95) 100%); }
+.beer-glass.lager { background: linear-gradient(180deg, rgba(184, 122, 70, 0.92) 0%, rgba(132, 80, 44, 0.95) 100%); }
+.beer-tag { position: absolute; top: 14px; right: 14px; background: var(--depot); color: var(--cream); padding: 5px 11px; font-family: var(--display); font-size: 11px; letter-spacing: 0.2em; }
+.beer-tag.award { background: var(--gold); color: var(--depot-deep); }
+.beer-tag.flagship { background: var(--packers-red); color: var(--cream); }
+.beer-body { padding: 26px 26px 28px; }
+.beer-name { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--depot); margin-bottom: 6px; line-height: 1.2; }
+.beer-style { font-size: 12px; color: var(--gold-deep); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; font-weight: 600; }
+.beer-note { font-size: 14px; color: var(--ink-soft); margin-bottom: 18px; font-style: italic; font-family: var(--serif); }
+.beer-row { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0 0; border-top: 1px solid var(--line); margin-bottom: 16px; }
+.beer-spec { font-family: var(--display); font-size: 20px; font-weight: 400; color: var(--depot); letter-spacing: 1px; }
+.beer-size { font-size: 11px; color: var(--ink-soft); letter-spacing: 0.08em; text-transform: uppercase; }
+.beer-cta { display: block; text-align: center; padding: 12px; background: var(--depot); color: var(--cream); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; transition: all 0.2s; }
+.beer-cta:hover { background: var(--copper); }
+
+.depot-sec { background: var(--depot); color: var(--cream); position: relative; overflow: hidden; }
+.depot-sec::before { content: ''; position: absolute; top: 0; right: 0; width: 50%; height: 100%; background: radial-gradient(circle at 70% 50%, rgba(168, 85, 43, 0.22), transparent 65%); pointer-events: none; }
+.depot-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 72px; align-items: center; position: relative; z-index: 2; }
+@media (max-width: 960px) { .depot-grid { grid-template-columns: 1fr; gap: 40px; } }
+.depot-img { aspect-ratio: 4/5; background: linear-gradient(160deg, var(--copper) 0%, var(--copper-deep) 70%, #4a2310 100%); padding: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.45); color: var(--cream); position: relative; border: 1px solid var(--gold); }
+.depot-img::before { content: ''; position: absolute; inset: 14px; border: 1px solid rgba(245, 237, 226, 0.3); pointer-events: none; }
+.depot-yr { font-family: var(--display); font-size: 130px; line-height: 1; color: var(--cream); letter-spacing: 2px; }
+.depot-img-rule { width: 60px; height: 1px; background: var(--gold); margin: 22px auto; }
+.depot-img-title { font-family: var(--serif); font-size: 22px; font-style: italic; color: var(--gold); }
+.depot-img-sub { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; margin-top: 24px; opacity: 0.85; font-weight: 600; color: var(--gold); }
+.depot-img-placeholder { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 18px; opacity: 0.6; font-weight: 600; color: var(--cream); }
+.depot-sec h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.05; margin-bottom: 26px; color: var(--cream); letter-spacing: -0.015em; }
+.depot-sec h2 em { color: var(--gold); font-style: italic; }
+.depot-sec p { font-size: 17px; color: rgba(245, 237, 226, 0.86); margin-bottom: 18px; line-height: 1.7; }
+.depot-quote { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--gold); padding: 28px 0; border-top: 1px solid rgba(184, 153, 104, 0.3); border-bottom: 1px solid rgba(184, 153, 104, 0.3); margin: 32px 0 22px; line-height: 1.4; }
+.depot-attrib { font-size: 13px; opacity: 0.7; letter-spacing: 0.06em; }
+
+.titletown-sec { background: var(--cream); }
+.tt-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+@media (max-width: 960px) { .tt-grid { grid-template-columns: 1fr; gap: 40px; } }
+.tt-content h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.06; color: var(--depot); margin-bottom: 26px; letter-spacing: -0.015em; }
+.tt-content h2 em { font-style: italic; color: var(--copper); }
+.tt-content p { font-size: 17px; color: var(--ink-soft); margin-bottom: 18px; line-height: 1.7; }
+.tt-cards { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 30px; }
+.tt-card { padding: 24px 28px; background: var(--white); border: 1px solid var(--line); border-left: 3px solid var(--packers-red); }
+.tt-card h4 { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--depot); margin-bottom: 6px; }
+.tt-card p { font-size: 14px; color: var(--ink-soft); margin-bottom: 0; }
+.tt-visual { aspect-ratio: 1/1; background: linear-gradient(160deg, var(--packers-red) 0%, #5a1d1d 60%, var(--ink) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 48px; color: var(--cream); position: relative; box-shadow: 0 24px 60px rgba(122, 44, 44, 0.35); border: 1px solid var(--gold-deep); }
+.tt-visual::before { content: ''; position: absolute; inset: 14px; border: 1px solid rgba(184, 153, 104, 0.4); pointer-events: none; }
+.tt-visual-eyebrow { font-family: var(--display); font-size: 12px; color: var(--gold); letter-spacing: 0.3em; margin-bottom: 22px; }
+.tt-visual-num { font-family: var(--display); font-size: 88px; line-height: 1; color: var(--gold); letter-spacing: 2px; }
+.tt-visual-rule { width: 56px; height: 1px; background: var(--gold); margin: 22px auto; }
+.tt-visual-text { font-family: var(--serif); font-style: italic; font-size: 19px; max-width: 280px; line-height: 1.4; }
+.tt-visual-sub { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; margin-top: 26px; opacity: 0.85; font-weight: 600; color: var(--gold); }
+
+.taproom { background: var(--depot-deep); color: var(--cream); position: relative; overflow: hidden; }
+.taproom::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 80%, rgba(184, 153, 104, 0.14), transparent 60%); pointer-events: none; }
+.taproom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 2; }
+@media (max-width: 960px) { .taproom-grid { grid-template-columns: 1fr; gap: 40px; } }
+.taproom-content h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05; color: var(--cream); margin-bottom: 26px; letter-spacing: -0.015em; }
+.taproom-content h2 em { color: var(--gold); font-style: italic; }
+.taproom-content p { font-size: 17px; color: rgba(245, 237, 226, 0.84); margin-bottom: 20px; line-height: 1.7; }
+.taproom-tiers { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.taproom-tier { padding: 26px 30px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(184, 153, 104, 0.3); transition: all 0.25s; }
+.taproom-tier:hover { border-color: var(--gold); background: rgba(255, 255, 255, 0.1); transform: translateX(6px); }
+.taproom-tier-name { font-family: var(--display); font-size: 13px; letter-spacing: 0.28em; color: var(--gold); margin-bottom: 8px; }
+.taproom-tier h4 { font-family: var(--serif); font-size: 24px; font-weight: 600; margin-bottom: 8px; color: var(--cream); }
+.taproom-tier p { font-size: 14px; margin-bottom: 0; opacity: 0.82; }
+
+.events { background: var(--bone); }
+.ev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+@media (max-width: 960px) { .ev-grid { grid-template-columns: 1fr; } }
+.ev-card { padding: 40px 36px; background: var(--white); border-top: 3px solid var(--depot); transition: all 0.3s; }
+.ev-card:hover { transform: translateY(-4px); box-shadow: 0 16px 44px rgba(58, 38, 24, 0.14); border-top-color: var(--copper); }
+.ev-card-icon { font-family: var(--display); font-size: 14px; color: var(--gold-deep); letter-spacing: 0.24em; margin-bottom: 16px; }
+.ev-card h4 { font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--depot); margin-bottom: 12px; }
+.ev-card p { font-size: 15px; color: var(--ink-soft); line-height: 1.65; }
+
+.tours { background: var(--cream); }
+.tours-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+@media (max-width: 960px) { .tours-grid { grid-template-columns: 1fr; gap: 36px; } }
+.tours-content h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 4.2vw, 48px); line-height: 1.1; color: var(--depot); margin-bottom: 22px; letter-spacing: -0.015em; }
+.tours-content h2 em { font-style: italic; color: var(--copper); }
+.tours-content p { font-size: 17px; color: var(--ink-soft); margin-bottom: 18px; line-height: 1.7; }
+.tours-list { list-style: none; margin: 26px 0 32px; }
+.tours-list li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); display: flex; align-items: center; gap: 12px; }
+.tours-list li::before { content: '\2014'; color: var(--gold-deep); font-weight: 700; }
+.tours-visual { padding: 48px 40px; background: var(--white); border: 1px solid var(--line); text-align: center; }
+.tours-visual h4 { font-family: var(--serif); font-size: 26px; font-weight: 600; color: var(--depot); margin-bottom: 14px; }
+.tours-visual p { font-size: 14px; color: var(--ink-soft); margin-bottom: 24px; line-height: 1.6; }
+.tours-stat { font-family: var(--display); font-size: 80px; color: var(--copper); line-height: 1; letter-spacing: 2px; margin-bottom: 8px; }
+.tours-stat-lbl { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 28px; font-weight: 600; }
+.tours-cta { display: inline-block; padding: 14px 28px; background: var(--depot); color: var(--cream); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; transition: all 0.25s; }
+.tours-cta:hover { background: var(--copper); }
+
+.gameday { background: var(--packers-red); color: var(--cream); position: relative; overflow: hidden; }
+.gameday::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 80% 20%, rgba(184, 153, 104, 0.16), transparent 60%); pointer-events: none; }
+.gameday-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; position: relative; z-index: 2; }
+@media (max-width: 960px) { .gameday-grid { grid-template-columns: 1fr; gap: 36px; } }
+.gameday-content h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05; color: var(--cream); margin-bottom: 26px; letter-spacing: -0.015em; }
+.gameday-content h2 em { color: var(--gold); font-style: italic; }
+.gameday-content p { font-size: 17px; color: rgba(245, 237, 226, 0.9); margin-bottom: 18px; line-height: 1.7; }
+.gameday-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+.gameday-stat { padding: 24px; background: rgba(0,0,0,0.18); border-left: 2px solid var(--gold); }
+.gameday-stat .n { font-family: var(--display); font-size: 48px; color: var(--gold); line-height: 1; letter-spacing: 1px; }
+.gameday-stat .l { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(245, 237, 226, 0.78); margin-top: 10px; font-weight: 600; }
+
+.reviews-sec { background: var(--bone); }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+@media (max-width: 960px) { .reviews-grid { grid-template-columns: 1fr; } }
+.review { background: var(--white); padding: 36px 32px; border-top: 3px solid var(--gold); }
+.review-stars { color: var(--gold-deep); font-size: 18px; margin-bottom: 16px; letter-spacing: 2px; }
+.review-quote { font-family: var(--serif); font-size: 18px; font-style: italic; color: var(--ink); margin-bottom: 20px; line-height: 1.5; }
+.review-author { font-size: 14px; color: var(--ink-soft); }
+.review-author strong { color: var(--depot); display: block; font-size: 14px; font-style: normal; font-weight: 700; }
+
+.faq-sec .faq-list { max-width: 880px; margin: 0 auto; }
+.faq { background: var(--white); border: 1px solid var(--line); padding: 30px 36px; margin-bottom: 16px; transition: border-color 0.2s; }
+.faq:hover { border-color: var(--copper); }
+.faq-q { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--depot); margin-bottom: 12px; }
+.faq-a { font-size: 15px; color: var(--ink-soft); line-height: 1.7; }
+
+.newsletter { background: var(--depot); color: var(--cream); padding: 110px 0; text-align: center; }
+.newsletter h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.05; margin-bottom: 20px; letter-spacing: -0.015em; }
+.newsletter h2 em { font-style: italic; color: var(--gold); }
+.newsletter p { font-size: 17px; color: rgba(245, 237, 226, 0.86); max-width: 620px; margin: 0 auto 36px; line-height: 1.6; }
+.newsletter-form { max-width: 540px; margin: 0 auto; display: flex; gap: 12px; flex-wrap: wrap; }
+.newsletter-form input { flex: 1; min-width: 200px; padding: 16px 20px; background: rgba(255,255,255,0.08); border: 1px solid rgba(184, 153, 104, 0.4); color: var(--cream); font-size: 14px; font-family: var(--sans); }
+.newsletter-form input::placeholder { color: rgba(245, 237, 226, 0.5); }
+.newsletter-form button { padding: 16px 28px; background: var(--gold); color: var(--depot-deep); border: none; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; font-family: var(--sans); }
+.newsletter-form button:hover { background: var(--cream); }
+.newsletter-fine { font-size: 12px; color: rgba(245, 237, 226, 0.6); margin-top: 20px; letter-spacing: 0.06em; }
+
+footer { background: var(--ink); color: rgba(245, 237, 226, 0.72); padding: 70px 0 28px; }
+.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 44px; }
+@media (max-width: 960px) { .foot-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+@media (max-width: 560px) { .foot-grid { grid-template-columns: 1fr; } }
+footer h5 { color: var(--gold); font-family: var(--display); font-size: 12px; letter-spacing: 0.24em; margin-bottom: 18px; font-weight: 400; }
+footer ul { list-style: none; }
+footer li { margin-bottom: 9px; font-size: 14px; line-height: 1.5; }
+footer a { color: rgba(245, 237, 226, 0.72); transition: color 0.2s; }
+footer a:hover { color: var(--gold); }
+.foot-brand { font-family: var(--serif); font-size: 28px; color: var(--cream); margin-bottom: 6px; font-weight: 700; letter-spacing: -0.01em; }
+.foot-est { font-family: var(--display); font-size: 12px; letter-spacing: 0.22em; color: var(--gold); margin-bottom: 18px; }
+.foot-desc { font-size: 14px; line-height: 1.7; max-width: 320px; }
+.foot-bottom { border-top: 1px solid rgba(184, 153, 104, 0.18); padding-top: 26px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 12px; align-items: center; }
+.foot-disclaimer { background: rgba(58, 38, 24, 0.32); padding: 18px 22px; margin-bottom: 26px; border-left: 2px solid var(--gold); font-size: 12px; color: rgba(245, 237, 226, 0.7); line-height: 1.6; letter-spacing: 0.02em; }
+.foot-disclaimer strong { color: var(--gold); font-weight: 700; }
+
+@media (max-width: 720px) {
+  section { padding: 70px 0; }
+  .hero { padding: 70px 0 80px; }
+  .newsletter { padding: 80px 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  Kitchen open Tuesday to Sunday, 11am to 8pm &middot; 320 N. Broadway, Downtown Green Bay &middot; <strong>Sky Lounge rooftop open seasonally &middot; Brewery tours every Saturday.</strong>
+</div>
+
+<header>
+  <div class="container nav">
+    <a href="#" style="line-height: 1;">
+      <div class="brand">Titletown <em>Brewing Co.</em></div>
+      <div class="brand-mark">Green Bay &middot; Since 1996</div>
+    </a>
+    <nav class="nav-links">
+      <a href="#beers">Beers</a>
+      <a href="#kitchen">Kitchen</a>
+      <a href="#depot">The 1899 Depot</a>
+      <a href="#taproom">Tap Room</a>
+      <a href="#tours">Tours</a>
+      <a href="#events">Private Events</a>
+      <a href="#gameday">Gameday</a>
+    </nav>
+    <a href="#visit" class="cart-btn">Visit Us</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">30 Years of Green Bay Craft Beer</span>
+      <h1>Green Bay's original craft brewery. <em>Brewed inside the 1899 railway depot.</em> Since 1996.</h1>
+      <p class="hero-sub">Titletown opened on December 6, 1996 inside the restored Chicago &amp; Northwestern Railway Passenger Depot at 320 N. Broadway, downtown Green Bay. Award-winning beers (Green 19, Johnny Blood Red, Boat House Pilsner), a full-service kitchen, the Sky Lounge rooftop over the Fox River, and the Tap Room across the courtyard. All under the same depot roof a passenger train pulled into for ninety-five years.</p>
+      <div class="hero-features">
+        <div class="hero-feature">Brewed since 1996</div>
+        <div class="hero-feature">1899 Chicago &amp; Northwestern Depot</div>
+        <div class="hero-feature">Great American Beer Festival medalist</div>
+        <div class="hero-feature">Free tours every Saturday</div>
+      </div>
+      <div class="hero-actions">
+        <a href="#visit" class="cta-btn cta-primary">Reserve a Table &rarr;</a>
+        <a href="#tours" class="cta-btn cta-ghost">Book a Brewery Tour</a>
+      </div>
+    </div>
+    <div class="hero-vis">
+      <div class="hero-vis-eyebrow">EST. GREEN BAY</div>
+      <div class="hero-vis-year">1996</div>
+      <div class="hero-vis-rule"></div>
+      <div class="hero-vis-title">in the 1899 railway depot</div>
+      <div class="hero-vis-sub">320 N. Broadway &middot; Green Bay</div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="container trust-grid">
+    <div class="trust-item">
+      <span class="num">30</span>
+      <div class="lbl">Years Brewing in Green Bay</div>
+    </div>
+    <div class="trust-item">
+      <span class="num">1899</span>
+      <div class="lbl">The Railway Depot Building</div>
+    </div>
+    <div class="trust-item">
+      <span class="num">3</span>
+      <div class="lbl">GABF Medals &middot; Brewery, Sky Lounge, Tap Room</div>
+    </div>
+    <div class="trust-item">
+      <span class="num">8+</span>
+      <div class="lbl">Beers on the Year-Round + Seasonal Roster</div>
+    </div>
+  </div>
+</section>
+
+<section id="beers" class="beers">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Signature Beers</span>
+      <h2 class="section-title">The flagships, the seasonals, and the <em>Packers-named pours.</em></h2>
+      <p class="section-sub">The Titletown roster has been refined across thirty years of Green Bay drinkers. Green 19 is the American IPA named for the snap count of a city that knows football. Johnny Blood Red is the Silver-medal Irish Red named for John "Blood" McNally, the Packers Hall of Famer who played here in the 1920s. Boat House is the Gold-medal Czech Pilsner. The seasonal taps rotate with the Green Bay calendar.</p>
+    </div>
+
+    <div class="beer-grid">
+      <div class="beer">
+        <div class="beer-vis">
+          <div class="beer-glass pale"></div>
+          <div class="beer-tag flagship">Flagship</div>
+        </div>
+        <div class="beer-body">
+          <div class="beer-name">Green 19</div>
+          <div class="beer-style">American IPA &middot; 6.4% ABV &middot; 55 IBU</div>
+          <div class="beer-note">"Named for the snap count Packers fans hear from Lambeau every fall. Citrus-forward American IPA. The Titletown gateway beer."</div>
+          <div class="beer-row">
+            <span class="beer-spec">6.4% ABV</span>
+            <span class="beer-size">55 IBU</span>
+          </div>
+          <a href="#beers" class="beer-cta">Pour Notes</a>
+        </div>
+      </div>
+
+      <div class="beer">
+        <div class="beer-vis">
+          <div class="beer-glass red"></div>
+          <div class="beer-tag award">GABF Silver 2015</div>
+        </div>
+        <div class="beer-body">
+          <div class="beer-name">Johnny Blood Red</div>
+          <div class="beer-style">Irish Red Ale &middot; 5.0% ABV &middot; 20 IBU</div>
+          <div class="beer-note">"Named for John 'Blood' McNally, Packers Hall of Famer. Silver medalist for Irish-Style Red at the 2015 Great American Beer Festival. Toffee, soft finish, easy drinker."</div>
+          <div class="beer-row">
+            <span class="beer-spec">5.0% ABV</span>
+            <span class="beer-size">20 IBU</span>
+          </div>
+          <a href="#beers" class="beer-cta">Pour Notes</a>
+        </div>
+      </div>
+
+      <div class="beer">
+        <div class="beer-vis">
+          <div class="beer-glass pils"></div>
+          <div class="beer-tag award">GABF Gold 2010</div>
+        </div>
+        <div class="beer-body">
+          <div class="beer-name">Boat House</div>
+          <div class="beer-style">Bohemian-Style Pilsner &middot; 5.0% ABV &middot; 40 IBU</div>
+          <div class="beer-note">"Gold medalist, Bohemian-Style Pilsner, 2010 Great American Beer Festival. Saaz hops, clean malt, crisp Wisconsin lager. The summer-on-the-Fox pour."</div>
+          <div class="beer-row">
+            <span class="beer-spec">5.0% ABV</span>
+            <span class="beer-size">40 IBU</span>
+          </div>
+          <a href="#beers" class="beer-cta">Pour Notes</a>
+        </div>
+      </div>
+
+      <div class="beer">
+        <div class="beer-vis">
+          <div class="beer-glass honey"></div>
+          <div class="beer-tag">Flagship</div>
+        </div>
+        <div class="beer-body">
+          <div class="beer-name">The OG Honey</div>
+          <div class="beer-style">Honey Blonde &middot; 4.5% ABV &middot; 20 IBU</div>
+          <div class="beer-note">"The original Titletown blonde. Wisconsin honey, light malt body, sessionable. Brewed continuously since the 1996 opening week."</div>
+          <div class="beer-row">
+            <span class="beer-spec">4.5% ABV</span>
+            <span class="beer-size">20 IBU</span>
+          </div>
+          <a href="#beers" class="beer-cta">Pour Notes</a>
+        </div>
+      </div>
+
+      <div class="beer">
+        <div class="beer-vis">
+          <div class="beer-glass pale"></div>
+          <div class="beer-tag">Flagship</div>
+        </div>
+        <div class="beer-body">
+          <div class="beer-name">Tundra Tropics</div>
+          <div class="beer-style">New England IPA &middot; 6.5% ABV &middot; 20 IBU</div>
+          <div class="beer-note">"Northern Wisconsin meets tropical hops. Hazy, juicy, mango-pineapple nose, soft bitterness. The hazy-IPA pour for hazy-IPA drinkers."</div>
+          <div class="beer-row">
+            <span class="beer-spec">6.5% ABV</span>
+            <span class="beer-size">20 IBU</span>
+          </div>
+          <a href="#beers" class="beer-cta">Pour Notes</a>
+        </div>
+      </div>
+
+      <div class="beer">
+        <div class="beer-vis">
+          <div class="beer-glass dark"></div>
+          <div class="beer-tag">Seasonal</div>
+        </div>
+        <div class="beer-body">
+          <div class="beer-name">Hallowed Grounds</div>
+          <div class="beer-style">Coffee Lager &middot; 5.2% ABV</div>
+          <div class="beer-note">"Cold-brew coffee lager. Roasted malt, smooth lager finish, morning-shift drinkable. Released in cold months because Green Bay winters call for coffee in everything."</div>
+          <div class="beer-row">
+            <span class="beer-spec">5.2% ABV</span>
+            <span class="beer-size">Seasonal</span>
+          </div>
+          <a href="#beers" class="beer-cta">Pour Notes</a>
+        </div>
+      </div>
+
+      <div class="beer">
+        <div class="beer-vis">
+          <div class="beer-glass lager"></div>
+          <div class="beer-tag">Seasonal</div>
+        </div>
+        <div class="beer-body">
+          <div class="beer-name">Bent Tuba</div>
+          <div class="beer-style">M&auml;rzen Oktoberfest &middot; 6.0% ABV &middot; 20 IBU</div>
+          <div class="beer-note">"German-style M&auml;rzen brewed for Green Bay's October. Toasted bread crust, soft Munich malt, dry finish. Pairs with bratwurst and a Lambeau ticket."</div>
+          <div class="beer-row">
+            <span class="beer-spec">6.0% ABV</span>
+            <span class="beer-size">20 IBU</span>
+          </div>
+          <a href="#beers" class="beer-cta">Pour Notes</a>
+        </div>
+      </div>
+
+      <div class="beer">
+        <div class="beer-vis">
+          <div class="beer-glass red"></div>
+          <div class="beer-tag">Seasonal</div>
+        </div>
+        <div class="beer-body">
+          <div class="beer-name">Cherry Trip</div>
+          <div class="beer-style">Cherry Lime Lager &middot; 5.0% ABV &middot; 17 IBU</div>
+          <div class="beer-note">"Door County cherries, a squeeze of lime, a Wisconsin lager base. Patio pour. Released in late spring when the cherry harvest hits Sturgeon Bay."</div>
+          <div class="beer-row">
+            <span class="beer-spec">5.0% ABV</span>
+            <span class="beer-size">17 IBU</span>
+          </div>
+          <a href="#beers" class="beer-cta">Pour Notes</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kitchen" class="tours">
+  <div class="container tours-grid">
+    <div class="tours-content">
+      <span class="section-eyebrow">The Kitchen</span>
+      <h2>Full-service kitchen <em>under the same roof</em> as the brew tanks.</h2>
+      <p>The kitchen runs Tuesday through Sunday, 11am to 8pm. Wood-fired pizzas, Wisconsin cheese-curd plates, beer-battered fish fry on Fridays (because this is Wisconsin), Packers-night gameday menus, and a full bar that stays open later than the kitchen on weekends. The Sky Lounge rooftop runs its own seasonal menu and bar program with Fox River views.</p>
+      <p>Friday night fish fry is the Green Bay institution. The Sky Lounge rooftop is the rebuild. The brewery-restaurant floor is where most groups land first.</p>
+      <ul class="tours-list">
+        <li>Wood-fired pizzas paired with the Titletown roster</li>
+        <li>Wisconsin cheese-curd plate (with Renard's curds, when in season)</li>
+        <li>Friday night beer-battered fish fry, the Green Bay way</li>
+        <li>Smoked meats, burgers, and brewery-floor classics</li>
+        <li>Sky Lounge rooftop with cocktails and a separate seasonal menu</li>
+        <li>Full vegetarian and gluten-friendly options on every section of the menu</li>
+      </ul>
+      <a href="#visit" class="tours-cta">Reserve a Table &rarr;</a>
+    </div>
+    <div class="tours-visual">
+      <div class="tours-stat">7</div>
+      <div class="tours-stat-lbl">Days a Week the Brewery Floor is Open</div>
+      <h4>The schedule</h4>
+      <p>Kitchen: Tuesday to Sunday, 11am to 8pm. Bar: opens at 11am on most days, closes later than the kitchen on Fridays and Saturdays. Sky Lounge: opens seasonally with extended weekend hours. Tap Room across the courtyard: separate hours, separate vibe. [Production page shows live current hours via Google Business Profile sync.]</p>
+    </div>
+  </div>
+</section>
+
+<section id="depot" class="depot-sec">
+  <div class="container depot-grid">
+    <div class="depot-img">
+      <div class="depot-yr">1899</div>
+      <div class="depot-img-rule"></div>
+      <div class="depot-img-title">the railway depot</div>
+      <div class="depot-img-sub">Chicago &amp; Northwestern</div>
+      <div class="depot-img-placeholder">[Exterior depot photography &middot; swap at kickoff]</div>
+    </div>
+    <div>
+      <span class="section-eyebrow" style="color: var(--gold);">Our Building</span>
+      <h2>The Chicago &amp; Northwestern Railway Passenger Depot. <em>Built in 1899.</em> Brewing since 1996.</h2>
+      <p>The building at 320 N. Broadway was constructed in 1899 to serve passengers on the Chicago &amp; Northwestern Railway's "400" service between Chicago and the Upper Peninsula. For ninety-five years, trains pulled in under the same roof we brew under today. The depot was retired by the railroad in 1994 and sat empty for two years.</p>
+      <p>In July of 1996, a group of Green Bay locals began a full restoration of the depot with the intent of brewing beer inside it. They opened on December 6, 1996 as Titletown Brewing Co. The original brewing equipment went into the building's main hall. The kitchen took the old passenger waiting room. The platform side became event space. The depot is on the local historic register and the architecture is what most regulars come back for as much as the beer.</p>
+      <p>What was a passenger depot for ninety-five years has been a brewery for thirty. The next thirty are the bet.</p>
+      <div class="depot-quote">"The building was here before us. The trains were here before us. Our job is to keep brewing inside it for the next generation."</div>
+      <p class="depot-attrib">- Titletown Brewing Co. &middot; Green Bay's original craft brewery, since 1996</p>
+    </div>
+  </div>
+</section>
+
+<section id="titletown" class="titletown-sec">
+  <div class="container tt-grid">
+    <div class="tt-content">
+      <span class="section-eyebrow">Why "Titletown"</span>
+      <h2>Green Bay is <em>Titletown USA.</em> The brewery took the name on purpose.</h2>
+      <p>Green Bay carries a nickname most American cities cannot: Titletown USA. It comes from the Packers' run of thirteen NFL championships, the most of any franchise. The Lombardi Trophy is named for the coach who won five of them inside city limits.</p>
+      <p>When the founders opened in 1996, the name was already on every Packers shirt and every Lambeau scarf. Putting it on the brewery was a way of saying: this beer is made in the city that earned the name, by people who live across the parking lot from Lambeau, for the football town that drinks beer the way Wisconsin drinks beer.</p>
+      <p>Every flagship has a Packers reference somewhere in the story. Green 19 is the snap count. Johnny Blood Red is the Hall of Famer. Boat House is the Fox River. The beer is built for the city that gave it the name.</p>
+      <div class="tt-cards">
+        <div class="tt-card">
+          <h4>The 13 Championships</h4>
+          <p>Green Bay holds the most NFL titles of any franchise, the run that earned the city its nickname. Every gameday brings them back into the conversation.</p>
+        </div>
+        <div class="tt-card">
+          <h4>The Lombardi Era</h4>
+          <p>Vince Lombardi coached five championships in seven years inside Green Bay. The trophy bears his name. Johnny Blood McNally played the first Packers run that started the title chain.</p>
+        </div>
+        <div class="tt-card">
+          <h4>Brewed Inside the City That Earned the Name</h4>
+          <p>Titletown is the Packers nickname for Green Bay. The brewery sits eight blocks from the river and a short drive from Lambeau Field. Gameday spills into the depot all season long.</p>
+        </div>
+      </div>
+    </div>
+    <div class="tt-visual">
+      <div class="tt-visual-eyebrow">NFL CHAMPIONSHIPS</div>
+      <div class="tt-visual-num">13</div>
+      <div class="tt-visual-rule"></div>
+      <div class="tt-visual-text">Packers titles that earned Green Bay its Titletown nickname</div>
+      <div class="tt-visual-sub">Most of any franchise</div>
+    </div>
+  </div>
+</section>
+
+<section id="taproom" class="taproom">
+  <div class="container taproom-grid">
+    <div class="taproom-content">
+      <span class="section-eyebrow" style="color: var(--gold);">The Three Spaces</span>
+      <h2>The Brewery floor. <em>The Sky Lounge.</em> The Tap Room.</h2>
+      <p>The depot has been broken into three distinct rooms across the years of restoration. Same address, same building footprint, three different reasons to come in. Most visitors do all three across the same weekend.</p>
+      <p>Each room runs its own service, its own menu, and its own pace. The depot was big enough as a passenger station to handle thousands of travelers a day. It is plenty big for three brewing-and-hospitality programs under one roof. [Production page surfaces live hours and current rotating taps per space.]</p>
+      <div class="taproom-tiers">
+        <div class="taproom-tier">
+          <div class="taproom-tier-name">THE BREWERY</div>
+          <h4>Main floor &middot; full kitchen &middot; flagship taps</h4>
+          <p>The original brewery-restaurant inside the depot main hall. Wood-fired pizzas, fish fry, the full Titletown beer roster on tap. Open Tuesday to Sunday.</p>
+        </div>
+        <div class="taproom-tier">
+          <div class="taproom-tier-name">THE SKY LOUNGE</div>
+          <h4>Rooftop &middot; cocktails &middot; Fox River views</h4>
+          <p>Rooftop bar above the depot with indoor and outdoor seating, a separate menu, and a cocktail program built around the Titletown beer base. Seasonal weekend live entertainment.</p>
+        </div>
+        <div class="taproom-tier">
+          <div class="taproom-tier-name">THE TAP ROOM</div>
+          <h4>Across the courtyard &middot; small-batch &middot; brewer's lounge</h4>
+          <p>Separate space focused on small-batch and pilot pours that never make it into the main brewery rotation. Where the brewers test the next Johnny Blood or Boat House. Brewery-tour finish line.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="tt-visual" style="aspect-ratio: 1/1.15; background: linear-gradient(160deg, var(--depot) 0%, var(--depot-deep) 60%, var(--ink) 100%);">
+        <div class="tt-visual-eyebrow">UNDER ONE DEPOT ROOF</div>
+        <div class="tt-visual-num">3</div>
+        <div class="tt-visual-rule"></div>
+        <div class="tt-visual-text">distinct hospitality spaces inside the 1899 building</div>
+        <div class="tt-visual-sub">Brewery &middot; Sky Lounge &middot; Tap Room</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="events" class="events">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Private Events &amp; Weddings</span>
+      <h2 class="section-title">The 1899 depot, <em>after hours.</em></h2>
+      <p class="section-sub">Titletown hosts private events across the depot floor, the Sky Lounge rooftop, the Tap Room, and the historic platform side of the building. Weddings, rehearsal dinners, corporate offsites, Packers gameday parties, anniversary events, and brewery-floor receptions. Full in-house catering and beverage team. [Production page surfaces venue capacities, seasonal calendar, and current booking lead times.]</p>
+    </div>
+
+    <div class="ev-grid">
+      <div class="ev-card">
+        <div class="ev-card-icon">WEDDINGS</div>
+        <h4>Inside the 1899 depot</h4>
+        <p>Receptions, ceremonies, and rehearsal dinners inside the historic Chicago &amp; Northwestern Depot. Architecturally significant venue, full-service catering, custom Titletown beer programs, all-season availability.</p>
+      </div>
+      <div class="ev-card">
+        <div class="ev-card-icon">CORPORATE</div>
+        <h4>Offsites &amp; client entertaining</h4>
+        <p>Buyouts of the Sky Lounge, Tap Room, or full depot. Brewery tours, private flights, AV setup, custom-branded glassware. Quarterly hosting for Green Bay-area B2B teams.</p>
+      </div>
+      <div class="ev-card">
+        <div class="ev-card-icon">GAMEDAY</div>
+        <h4>Packers home games &middot; private rooms</h4>
+        <p>Private gameday viewings in the Tap Room or Sky Lounge for Packers home games. Group packages with food and beverage minimums. Books out the season; reserve early.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tours" class="tours">
+  <div class="container tours-grid">
+    <div class="tours-content">
+      <span class="section-eyebrow">Brewery Tours</span>
+      <h2>Walk the brew floor. <em>See the 1899 depot.</em> Taste the small-batch.</h2>
+      <p>Brewery tours run on Saturday afternoons year-round. The guide walks you through the depot floor, the brew tanks, the restored architectural features of the original Chicago &amp; Northwestern building, and finishes at the Tap Room with a small-batch flight.</p>
+      <p>Tours last approximately 60 minutes. Private group tours are bookable in advance for groups of 8 to 24, often paired with a private kitchen reservation. Gameday weekends are heaviest; book in advance.</p>
+      <ul class="tours-list">
+        <li>Saturday public tours year-round</li>
+        <li>Private group bookings, 8 to 24 guests</li>
+        <li>Walking tour of the 1899 depot building's restored features</li>
+        <li>Tap Room small-batch flight at the finish line</li>
+        <li>Custom corporate tour-and-dinner packages available</li>
+        <li>21-and-over for the tasting portion; family-friendly otherwise</li>
+      </ul>
+      <a href="#visit" class="tours-cta">Reserve a Tour &rarr;</a>
+    </div>
+    <div class="tours-visual">
+      <div class="tours-stat">60</div>
+      <div class="tours-stat-lbl">Minutes &middot; Standard Public Tour</div>
+      <h4>The tour route</h4>
+      <p>Brew floor, fermenter hall, the original depot waiting room, the restored architectural details, finishing in the Tap Room with a small-batch flight selected by the brewers. Standard tour is $20 per person and includes the flight. Custom corporate tour packages with kitchen included start at $45 per person.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gameday" class="gameday">
+  <div class="container gameday-grid">
+    <div class="gameday-content">
+      <span class="section-eyebrow" style="color: var(--gold);">Packers Gameday</span>
+      <h2>Nine home games. <em>Preseason and playoff weekends.</em> All under the depot roof.</h2>
+      <p>Packers home games at Lambeau Field bring 80,000+ fans into Green Bay every Sunday in the fall. Most of them are not driving home that night. Titletown sits eight blocks from the Fox River and a short drive from the stadium. The depot is one of the standard pre-game and post-game stops for visiting Packers fans.</p>
+      <p>The Sky Lounge and Tap Room run extended hours on home-game weekends. The Brewery floor takes reservations for visiting groups. Private gameday viewing parties book out across the season. [Production page surfaces a live Packers home-game schedule and gameday-specific reservation links.]</p>
+      <div class="gameday-stats">
+        <div class="gameday-stat">
+          <div class="n">9</div>
+          <div class="l">Regular Season Home Games</div>
+        </div>
+        <div class="gameday-stat">
+          <div class="n">80K+</div>
+          <div class="l">Lambeau Capacity per Game</div>
+        </div>
+        <div class="gameday-stat">
+          <div class="n">3</div>
+          <div class="l">Spaces Open on Gameday</div>
+        </div>
+        <div class="gameday-stat">
+          <div class="n">100%</div>
+          <div class="l">Wisconsin Beer on Tap</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="tt-visual" style="aspect-ratio: 1/1.1; background: linear-gradient(160deg, var(--depot-deep) 0%, var(--ink) 70%, #000 100%);">
+        <div class="tt-visual-eyebrow">DOWNTOWN GREEN BAY</div>
+        <div class="tt-visual-num">8</div>
+        <div class="tt-visual-rule"></div>
+        <div class="tt-visual-text">blocks from the Fox River, short drive from Lambeau</div>
+        <div class="tt-visual-sub">320 N. Broadway</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" class="reviews-sec">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Visitor Reviews</span>
+      <h2 class="section-title">What regulars and travelers say.</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="review-quote">[Testimonial placeholder &middot; Google / Yelp / Tripadvisor pull during production. Surface a quote about the 1899 depot building, the Sky Lounge view, or the GABF medal beers. Replace before deploy.]</div>
+        <div class="review-author"><strong>[Verified visitor name]</strong>[City, state] &middot; Brewery floor visit</div>
+      </div>
+      <div class="review">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="review-quote">[Testimonial placeholder &middot; Packers gameday visitor or out-of-town traveler quote. Replace before deploy. Surface a quote about the gameday energy or the depot history.]</div>
+        <div class="review-author"><strong>[Verified gameday visitor]</strong>[City, state] &middot; Packers home weekend</div>
+      </div>
+      <div class="review">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="review-quote">[Testimonial placeholder &middot; Wedding or private-event client. Replace before deploy. Surface a quote about hosting an event inside the historic depot space.]</div>
+        <div class="review-author"><strong>[Verified event client]</strong>[Wedding / corporate] &middot; 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-sec">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Frequently Asked</span>
+      <h2 class="section-title">Everything visitors ask <em>before they walk in.</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq">
+        <div class="faq-q">Is Titletown really Green Bay's original craft brewery?</div>
+        <div class="faq-a">Yes. Titletown Brewing Co. opened on December 6, 1996, making it the first craft brewery in Green Bay and one of the longest-running in northeast Wisconsin. The newer Green Bay craft breweries (Badger State 2013, Copper State, Stillmank, Noble Roots, Hinterland's Green Bay location) opened well after Titletown. Hinterland Brewery began in Green Bay in 1995 but is best known today for its restaurant programs and stadium-district presence; Titletown remains the original downtown craft brewery and the only one inside an 1899 railway depot.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">What is the building at 320 N. Broadway?</div>
+        <div class="faq-a">The building is the Chicago &amp; Northwestern Railway Passenger Depot, constructed in 1899 to serve the C&amp;NW "400" passenger line that ran between Chicago and the Upper Peninsula. It served as an active rail passenger station until 1994 when the railroad retired it. A group of Green Bay locals bought and restored the building in 1996 and opened Titletown Brewing Co. inside it the same year. The depot is architecturally significant and many regulars come for the building as much as the beer.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">Why is the brewery called "Titletown"?</div>
+        <div class="faq-a">Titletown USA is Green Bay's longstanding nickname, tied to the Packers' 13 NFL championships, the most of any franchise. The Lombardi Trophy is named for Vince Lombardi, who coached five of those championships inside Green Bay city limits. The brewery's founders chose the name in 1996 as a tribute to the city's football identity, and most of the flagship beers carry Packers references (Green 19 for the snap count, Johnny Blood Red for Hall of Famer John "Blood" McNally, Boat House for the Fox River).</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">What's the difference between the Brewery, the Sky Lounge, and the Tap Room?</div>
+        <div class="faq-a">All three are inside or adjacent to the 1899 depot at 320 N. Broadway. The Brewery is the main restaurant-and-bar floor inside the depot's original main hall, with the full kitchen and the flagship beer roster on tap (Tuesday-Sunday, 11am-8pm kitchen). The Sky Lounge is the rooftop bar above the depot with indoor and outdoor seating, a separate menu, Fox River views, and a cocktail-forward program with seasonal live entertainment. The Tap Room is across the courtyard and focuses on small-batch and pilot beers the brewers experiment with before any are added to the main rotation.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">Do you offer brewery tours?</div>
+        <div class="faq-a">Yes. Public brewery tours run on Saturday afternoons year-round. Tours last about 60 minutes, cover the brew floor and the restored 1899 depot architecture, and finish in the Tap Room with a small-batch tasting flight. Standard public tour is $20 per person. Private group tours (8 to 24 guests) and corporate tour-and-dinner packages are bookable in advance. Tasting portions are 21-and-over. Gameday weekends book heavy; reserve in advance.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">Can I host a wedding or private event at Titletown?</div>
+        <div class="faq-a">Yes. The 1899 depot has multiple event-capable spaces: the Brewery main floor, the Sky Lounge rooftop, the Tap Room across the courtyard, and the platform side of the historic building. Events hosted include weddings, rehearsal dinners, corporate offsites, Packers gameday parties, anniversary events, and brewery-floor receptions. Full in-house catering, custom Titletown beer programs, AV setup available. Seasonal booking calendar; gameday weekends and June-September weddings book earliest. Contact the events team for current capacities and lead times.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">What are Packers home gameday hours like?</div>
+        <div class="faq-a">Packers home games bring 80,000+ fans into Green Bay every Sunday in the fall. Titletown sits eight blocks from the Fox River and a short drive from Lambeau Field, and runs extended hours on home-game weekends. The Brewery floor, Sky Lounge, and Tap Room are all open, with reservations recommended for groups. The depot is one of the standard pre-game and post-game stops for visiting Packers fans. Private gameday viewings book out across the regular season.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">Which beers have won Great American Beer Festival medals?</div>
+        <div class="faq-a">Titletown beers have won multiple medals at the Great American Beer Festival, the national US brewing competition held annually in Denver. Boat House Pilsner took Gold for Bohemian-Style Pilsner in 2010. Johnny Blood Red took Silver for Irish-Style Red Ale in 2015. The brewery has also collected additional GABF medals across its 30 years of operation. Boat House and Johnny Blood Red are both still part of the year-round flagship roster.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="container">
+    <h2>New releases, gameday menus, <em>depot events.</em></h2>
+    <p>Sign up for the Titletown list. Seasonal beer release announcements, Packers gameday menu drops, private event invitations, brewery tour openings, and Green Bay community news from inside the 1899 depot. No filler.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="your@email.com" required>
+      <button type="submit">Sign Me Up</button>
+    </form>
+    <div class="newsletter-fine">21+ only. Unsubscribe anytime.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Titletown Brewing Co.</div>
+        <div class="foot-est">GREEN BAY &middot; EST 1996 &middot; DEPOT 1899</div>
+        <p class="foot-desc">Green Bay's original craft brewery, brewing award-winning beers inside the 1899 Chicago &amp; Northwestern Railway Passenger Depot at 320 N. Broadway since December 6, 1996.</p>
+      </div>
+      <div>
+        <h5>Visit</h5>
+        <ul>
+          <li>320 N. Broadway</li>
+          <li>Green Bay, WI 54303</li>
+          <li>(Downtown)</li>
+          <li><br></li>
+          <li>Kitchen: Tue-Sun</li>
+          <li>11am to 8pm</li>
+          <li>Bar: extended weekends</li>
+        </ul>
+      </div>
+      <div>
+        <h5>The Beers</h5>
+        <ul>
+          <li><a href="#beers">Green 19 IPA</a></li>
+          <li><a href="#beers">Johnny Blood Red</a></li>
+          <li><a href="#beers">Boat House Pilsner</a></li>
+          <li><a href="#beers">The OG Honey</a></li>
+          <li><a href="#beers">Tundra Tropics</a></li>
+          <li><a href="#beers">Seasonal Releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>About</h5>
+        <ul>
+          <li><a href="#depot">The 1899 Depot</a></li>
+          <li><a href="#titletown">Why "Titletown"</a></li>
+          <li><a href="#tours">Brewery Tours</a></li>
+          <li><a href="#events">Private Events</a></li>
+          <li><a href="#gameday">Packers Gameday</a></li>
+          <li><a href="#taproom">The Three Spaces</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-disclaimer">
+      <strong>21+ &middot;</strong> Titletown Brewing Co. products contain alcohol and are sold only to adults of legal drinking age. By entering this site or visiting the brewery, you confirm you are at least 21 years old. Please drink responsibly. We comply with TTB labeling and applicable Wisconsin alcohol-beverage regulations. Designated drivers welcome; non-alcoholic options always available in the kitchen and at the bar.
+    </div>
+    <div class="foot-bottom">
+      <div>&copy; 2026 Titletown Brewing Co. &middot; All rights reserved. Green Bay's original craft brewery, since 1996.</div>
+      <div>Demo by AG1 Consulting &middot; andrei170.github.io/titletown-brewing-demo/</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
